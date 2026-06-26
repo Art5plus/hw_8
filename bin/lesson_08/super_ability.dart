@@ -1,1 +1,1 @@
-enum SuperAbility { boost, heal, criticalDamage, blockAndRevert }
+enum SuperAbility { boost, heal, criticalDamage, blockAndRevert, bloackingDamage, dodge, arise, stun }

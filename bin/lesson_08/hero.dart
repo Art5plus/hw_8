@@ -32,7 +32,15 @@ class Magic extends Hero {
 
   @override
   void applySuperPower(Boss boss, List<Hero> heroes) {
-    // TODO: implement applySuperPower
+    if (RpgGame.roundNumber <= 4) {
+      int boost = RpgGame.random.nextInt(11) + 5;
+      for (Hero hero in heroes) {
+        if (hero.health > 0 && hero != this) {
+          hero.damage += boost;
+        }
+      }
+      print('Magic boost his team on $boost damage!');
+    }
   }
 }
 
@@ -55,10 +63,64 @@ class Medic extends Hero {
 
   @override
   void applySuperPower(Boss boss, List<Hero> heroes) {
-    for (var hero in heroes) {
+    for (Hero hero in heroes) {
       if (hero.isAlive() && this != hero) {
         hero.health += healPoints;
       }
     }
   }
+}
+
+class Golem extends Hero {
+  int blockDamage = 0;
+  Golem(String name, int health, int damage)
+    : super(name, health, damage, SuperAbility.bloackingDamage);
+
+  @override
+  void applySuperPower(Boss boss, List<Hero> heroes) {}
+}
+
+class Lucky extends Hero {
+  Lucky(String name, int health, int damage)
+    : super(name, health, damage, SuperAbility.dodge);
+
+  @override
+  void applySuperPower(Boss boss, List<Hero> heroes) {}
+}
+
+class Witcher extends Hero {
+  bool hasResurrected = false;
+
+  Witcher(String name, int health, int damage)
+    : super(name, health, damage, SuperAbility.arise);
+
+  @override
+  void applySuperPower(Boss boss, List<Hero> heroes) {
+    if (this.health <= 0 || hasResurrected) {
+      return;
+    }
+
+    for (Hero hero in heroes) {
+      if (!hero.isAlive() && hero != this) {
+        hero.health = this.health;
+        this.health = 0;
+        hasResurrected = true;
+
+        print('Witcher sacrificed himself to resurrect ${hero.name}');
+        break;
+      }
+    }
+  }
+}
+class Thor extends Hero {
+  Thor(String name, int health, int damage)
+      : super(name, health, damage, SuperAbility.stun);
+      
+        @override
+        void applySuperPower(Boss boss, List<Hero> heroes) {
+        if (RpgGame.random.nextBool()) {
+      boss.isStunned = true;
+      print('Thor $name stunned the boss!');
+    }
+        }
 }
