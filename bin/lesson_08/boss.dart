@@ -4,8 +4,8 @@ import 'hero.dart';
 import 'rpg_game.dart';
 
 class Boss extends GameCharacter {
-  SuperAbility? defence;
   bool isStunned = false;
+  SuperAbility? defence;
 
   Boss(super.name, super.health, super.damage);
 

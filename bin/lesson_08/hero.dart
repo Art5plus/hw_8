@@ -2,6 +2,7 @@ import 'game_character.dart';
 import 'super_ability.dart';
 import 'boss.dart';
 import 'rpg_game.dart';
+import 'dart:math';
 
 abstract class Hero extends GameCharacter {
   SuperAbility ability;
@@ -112,15 +113,45 @@ class Witcher extends Hero {
     }
   }
 }
+
 class Thor extends Hero {
   Thor(String name, int health, int damage)
-      : super(name, health, damage, SuperAbility.stun);
-      
-        @override
-        void applySuperPower(Boss boss, List<Hero> heroes) {
-        if (RpgGame.random.nextBool()) {
+    : super(name, health, damage, SuperAbility.stun);
+
+  @override
+  void applySuperPower(Boss boss, List<Hero> heroes) {
+    if (RpgGame.random.nextBool()) {
       boss.isStunned = true;
-      print('Thor $name stunned the boss!');
+      print('Thor stunned the boss!');
     }
+  }
+}
+
+class Gambler extends Hero {
+  Gambler(String name, int health, int damage)
+    : super(name, health, damage, SuperAbility.dice);
+
+  @override
+  void applySuperPower(Boss boss, List<Hero> heroes) {
+    Random random = Random();
+    int dice1 = random.nextInt(6)+1;
+    int dice2 = random.nextInt(6)+1 ;
+    print('Gambler threw his dices $dice2 and $dice1!!!');
+    if (dice1 == dice2) {
+      int totalDamage = dice2 * dice1;
+      boss.health -= totalDamage;
+      print('Gambler has jackpot and give $totalDamage dm!!!');
+    } else {
+      List<Hero> shuffledHeroes = List.from(heroes)..shuffle();
+      int teamDamage = dice2 + dice1;
+      for (Hero hero in shuffledHeroes) {
+        if (hero.health > 0 && hero != this) {
+          hero.health -= teamDamage;
+          print('\x1B[31mUnluck!!! Gambler attacked ${hero.name} for $teamDamage damage. '
+                '${hero.name} has ${hero.health} health left.\x1B[41m');
+          break;
         }
+      }
+    }
+  }
 }

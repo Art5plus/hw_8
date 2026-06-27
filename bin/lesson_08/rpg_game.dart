@@ -19,7 +19,8 @@ class RpgGame {
     Lucky lucker =Lucky('Chester', 220, 10);
     Witcher witcher =Witcher('Gerold', 250, 0);
     Thor thor = Thor('Thor', 250, 10);
-    List<Hero> heroes = [warrior1, doc, warrior2, magic, berserk, assistant, golem, lucker, witcher, thor];
+    Gambler gambler=Gambler('Casino777', 250, 0);
+    List<Hero> heroes = [warrior1, doc, warrior2, magic, berserk, assistant, golem, lucker, witcher, thor, gambler];
 
     _showStatistics(boss, heroes);
     while (!_isGameOver(boss, heroes)) {
